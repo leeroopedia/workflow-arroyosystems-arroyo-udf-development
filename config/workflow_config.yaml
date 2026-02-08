@@ -1,0 +1,36 @@
+# Arroyo UDF Development Workflow Configuration
+#
+# Configure the Arroyo API connection and default UDF settings.
+# These values can be overridden via CLI arguments or environment variables.
+
+# Arroyo API connection
+api:
+  # Base URL of the Arroyo API server
+  url: "http://localhost:8000"
+  # Bearer token for authentication (or set ARROYO_API_TOKEN env var)
+  token: ""
+  # Request timeout in seconds
+  timeout: 120
+
+# Default UDF settings
+udf:
+  # Default language for new UDFs ("rust" or "python")
+  default_language: "rust"
+  # Default SQL namespace prefix (empty = no prefix)
+  default_prefix: ""
+
+# Compiler service settings (informational - configured on Arroyo server)
+compiler:
+  # Compilation timeout in seconds
+  timeout: 300
+  # Cache compiled artifacts (avoids recompilation of identical source)
+  cache_enabled: true
+
+# Async UDF defaults
+async_udf:
+  # Whether to maintain input order in output by default
+  ordered: false
+  # Per-invocation timeout in milliseconds
+  timeout_ms: 5000
+  # Maximum concurrent in-flight async operations
+  max_concurrency: 100
